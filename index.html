@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sneh | Learn Boldly</title>
+  <meta name="description" content="Sneh — An immersive Ed-Tech experience. Learn boldly with curated programs, world-class mentors, and career support." />
+  <style>
+    :root{
+      --bg:#0b0b15;
+      --bg-soft:#111122;
+      --panel:#141428;
+      --glass:rgba(255,255,255,0.06);
+      --text:#e7e9ee;
+      --muted:#b8bed1;
+      --accent:#8a7dff;          /* Sneh Purple */
+      --accent-2:#46e7b1;        /* Mint */
+      --warning:#ffb647;
+      --danger:#ff6d7a;
+      --ok:#86f7a7;
+      --ring:rgba(138,125,255,0.35);
+      --shadow:0 15px 40px rgba(0,0,0,0.45);
+      --radius:18px;
+      --radius-sm:12px;
+      --maxw:1200px;
+    }
+
+    /* Base */
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* Animated gradient backdrop */
+    .backdrop{
+      position:fixed;inset:-20%;z-index:-1;filter: blur(80px);opacity:0.75;
+      background:
+        radial-gradient(40% 40% at 20% 20%, rgba(70,231,177,0.3), transparent 60%),
+        radial-gradient(35% 35% at 80% 10%, rgba(138,125,255,0.35), transparent 60%),
+        radial-gradient(50% 45% at 70% 80%, rgba(255,109,122,0.25), transparent 60%);
+      animation: floatBG 18s ease-in-out infinite alternate;
+    }
+    @keyframes floatBG{
+      0%{transform:translate3d(0,0,0) scale(1)}
+      100%{transform:translate3d(0,-30px,0) scale(1.05)}
+    }
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;background:linear-gradient(to bottom, rgba(11,11,21,0.85), rgba(11,11,21,0));
+      backdrop-filter: saturate(1.2) blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:0.4px;
+    }
+    .logo{
+      width:34px;height:34px;border-radius:10px;background:
+        conic-gradient(from 220deg, var(--accent), var(--accent-2), var(--danger), var(--accent));
+      box-shadow:0 6px 20px rgba(138,125,255,0.35);
+      border:1px solid rgba(255,255,255,0.2);
+    }
+    .navlinks{
+      display:flex;gap:22px;align-items:center;color:var(--muted);
+    }
+    .pill{
+      padding:9px 14px;border-radius:999px;background:var(--glass);
+      border:1px solid rgba(255,255,255,0.08)
+    }
+    .cta{
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:#0b0b15;font-weight:700;padding:10px 16px;border-radius:999px;border:none;
+      box-shadow:0 8px 22px rgba(138,125,255,0.35);
+    }
+
+    /* Hero */
+    .hero{
+      padding:72px 0 40px;
+    }
+    .hero-wrap{
+      display:grid;grid-template-columns:1.15fr 0.85fr;gap:34px;align-items:center;
+    }
+    .badge{
+      display:inline-flex;gap:10px;align-items:center;background:var(--glass);
+      border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:8px 12px;color:var(--muted);
+    }
+    .badge::before{
+      content:"";width:10px;height:10px;border-radius:50%;background:var(--ok);
+      box-shadow:0 0 0 6px rgba(134,247,167,0.12);
+    }
+    h1{
+      font-size: clamp(36px, 5vw, 58px);line-height:1.05;margin:14px 0 12px;
+      letter-spacing: -0.5px;
+    }
+    .sub{
+      color:var(--muted);font-size: clamp(16px, 2.1vw, 20px);max-width:60ch
+    }
+    .hero-cta{
+      display:flex;gap:14px;flex-wrap:wrap;margin-top:20px
+    }
+    .ghost{
+      padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);
+      background:transparent;color:var(--text)
+    }
+    .glass-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.10);border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .hero-art{
+      aspect-ratio: 4/3; position:relative;overflow:hidden;
+    }
+    /* Abstract SVG pattern */
+    .hero-art::before, .hero-art::after{
+      content:"";position:absolute;inset:0;border-radius:var(--radius);
+    }
+    .hero-art::before{
+      background:
+        radial-gradient(100% 60% at 100% 0%, rgba(138,125,255,0.45), transparent),
+        radial-gradient(80% 80% at 0% 100%, rgba(70,231,177,0.38), transparent),
+        linear-gradient(180deg, rgba(255,255,255,0.08), transparent 45%);
+      mix-blend-mode: screen;
+    }
+    .hero-art::after{
+      background-image:
+        linear-gradient(transparent 0 20%, rgba(255,255,255,0.06) 20% 21%, transparent 21% 41%, rgba(255,255,255,0.06) 41% 42%, transparent 42% 62%, rgba(255,255,255,0.06) 62% 63%, transparent 63% 83%, rgba(255,255,255,0.06) 83% 84%, transparent 84% 100%),
+        radial-gradient(140px 80px at 60% 40%, rgba(255,109,122,0.5), transparent 70%),
+        radial-gradient(200px 120px at 30% 70%, rgba(138,125,255,0.5), transparent 70%);
+      opacity:0.9;
+    }
+
+    /* Stats */
+    .stats{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px;
+    }
+    .stat{
+      padding:18px;border-radius:var(--radius-sm);background:var(--glass);
+      border:1px solid rgba(255,255,255,0.08);text-align:center
+    }
+    .stat strong{font-size:22px;display:block}
+    .stat span{color:var(--muted)}
+
+    /* Sections */
+    section{padding:64px 0;border-top:1px solid rgba(255,255,255,0.06)}
+    .section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:24px}
+    .section-head h2{margin:0;font-size: clamp(26px, 3.5vw, 34px)}
+    .section-head p{margin:0;color:var(--muted);max-width:70ch}
+
+    /* Program cards */
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .program{
+      position:relative;overflow:hidden;padding:18px;min-height:260px;
+      transform-style:preserve-3d;transition: transform .25s ease, border-color .25s ease;
+      border:1px solid rgba(255,255,255,0.10);border-radius:var(--radius);
+      background:
+        radial-gradient(120% 80% at 80% 0%, rgba(138,125,255,0.18), transparent),
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+    }
+    .program:hover{transform:translateY(-6px)}
+    .tag{
+      display:inline-flex;gap:8px;align-items:center;
+      background:rgba(138,125,255,0.12);color:#dcd8ff;border:1px solid rgba(138,125,255,0.35);
+      padding:6px 10px;border-radius:999px;font-size:12px
+    }
+    .program h3{margin:12px 0 8px}
+    .program p{color:var(--muted);margin:0 0 12px}
+    .chip{
+      display:inline-block;margin-top:auto;background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.14);padding:8px 12px;border-radius:999px;color:var(--text);font-weight:600
+    }
+
+    /* Features band */
+    .features{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:14px
+    }
+    .feature{
+      padding:18px;border-radius:var(--radius-sm);background:var(--panel);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .feature h4{margin:8px 0}
+    .feature p{color:var(--muted);margin:0}
+
+    /* Instructors */
+    .instructors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .teacher{
+      background:var(--glass);border:1px solid rgba(255,255,255,0.10);border-radius:var(--radius);
+      padding:16px;display:flex;gap:14px;align-items:center
+    }
+    .avatar{
+      width:58px;height:58px;border-radius:50%;
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.2)),
+        linear-gradient(135deg, var(--accent), var(--accent-2));
+      border:2px solid rgba(255,255,255,0.15)
+    }
+    .teacher small{color:var(--muted)}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .quote{
+      padding:20px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.10);box-shadow:var(--shadow)
+    }
+    blockquote{margin:0;color:#f1f3f8;font-size:18px;line-height:1.55}
+    .attribution{margin-top:10px;color:var(--muted)}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .plan{
+      padding:22px;border-radius:var(--radius);background:var(--panel);border:1px solid rgba(255,255,255,0.10);
+      position:relative;overflow:hidden
+    }
+    .plan.popular{
+      border-color:var(--ring);box-shadow:0 0 0 3px var(--ring), var(--shadow)
+    }
+    .price{font-size:34px;font-weight:800}
+    .plan ul{list-style:none;padding:0;margin:12px 0 0;color:var(--muted)}
+    .plan li{margin:8px 0}
+    .plan .cta{width:100%;margin-top:16px}
+
+    /* CTA */
+    .cta-band{
+      position:relative;overflow:hidden;padding:28px;border-radius:var(--radius);
+      background:
+        radial-gradient(80% 80% at 0% 0%, rgba(138,125,255,0.35), transparent 70%),
+        radial-gradient(80% 80% at 100% 50%, rgba(70,231,177,0.35), transparent 70%),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.12);
+      display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between
+    }
+    .cta-band h3{margin:0}
+    .mini{color:var(--muted);margin:0}
+
+    /* Footer */
+    footer{padding:40px 0 60px;color:var(--muted)}
+    .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+    .foot h5{margin:0 0 10px;color:var(--text)}
+    .foot a{display:block;margin:8px 0;color:var(--muted)}
+    .copy{margin-top:22px;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-wrap{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid-3,.testimonials,.pricing{grid-template-columns:repeat(2,1fr)}
+      .instructors{grid-template-columns:repeat(3,1fr)}
+      .footgrid{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media (max-width: 680px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .features{grid-template-columns:1fr}
+      .grid-3,.testimonials,.pricing{grid-template-columns:1fr}
+      .instructors{grid-template-columns:1fr 1fr}
+      .footgrid{grid-template-columns:1fr}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span>Sneh</span>
+        </div>
+        <div class="navlinks" aria-label="Site">
+          <span class="pill">Programs</span>
+          <span class="pill">Mentors</span>
+          <span class="pill">Pricing</span>
+          <span class="pill">Stories</span>
+        </div>
+        <button class="cta" aria-label="Get started">Get Started</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Welcome to sneh.website</span>
+        <div class="hero-wrap">
+          <div>
+            <h1>Learn boldly. Build the future.</h1>
+            <p class="sub">An immersive Ed‑Tech platform with curated programs, world‑class mentors, and career support designed to turn curiosity into capability.</p>
+            <div class="hero-cta">
+              <button class="cta">Explore Programs</button>
+              <button class="ghost">View Curriculum</button>
+              <button class="ghost">See Outcomes</button>
+            </div>
+
+            <div class="stats">
+              <div class="stat glass-card">
+                <strong>120k+</strong>
+                <span>Learners</span>
+              </div>
+              <div class="stat glass-card">
+                <strong>1,200+</strong>
+                <span>Hiring Partners</span>
+              </div>
+              <div class="stat glass-card">
+                <strong>4.9/5</strong>
+                <span>Average Rating</span>
+              </div>
+              <div class="stat glass-card">
+                <strong>95%</strong>
+                <span>Completion Rate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card hero-art" role="img" aria-label="Decorative abstract learning graphic"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Programs built for outcomes</h2>
+            <p>From foundations to advanced tracks, learn with projects that mirror real‑world challenges and ship a portfolio that speaks for itself.</p>
+          </div>
+          <span class="pill">Browse all tracks</span>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="program">
+            <span class="tag">Popular • Beginner</span>
+            <h3>Full‑Stack Web Development</h3>
+            <p>Master HTML, CSS, JavaScript, Node & databases with hands‑on labs and deployment.</p>
+            <span class="chip">6 months • Self‑paced</span>
+          </article>
+
+          <article class="program">
+            <span class="tag" style="background:rgba(70,231,177,0.12);border-color:rgba(70,231,177,0.45);color:#e0fff4">AI & Machine Learning</span>
+            <h3>Applied AI Engineer</h3>
+            <p>Build intelligent systems, from data prep to model deployment and monitoring.</p>
+            <span class="chip">5 months • Mentor‑led</span>
+          </article>
+
+          <article class="program">
+            <span class="tag" style="background:rgba(255,182,71,0.12);border-color:rgba(255,182,71,0.45);color:#fff2dc">UI/UX Product Design</span>
+            <h3>Design for Impact</h3>
+            <p>Design systems, prototyping, and usability testing with real stakeholder briefs.</p>
+            <span class="chip">4 months • Cohort</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Sneh</h2>
+          <p>Learning that’s rigorous, human, and practical. Built with mentorship, projects, and community at the core.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <span class="tag">Mentors</span>
+            <h4>1:1 Guidance</h4>
+            <p>Weekly mentor sessions to keep momentum and personalize feedback.</p>
+          </div>
+          <div class="feature">
+            <span class="tag">Projects</span>
+            <h4>Portfolio‑First</h4>
+            <p>Ship meaningful projects, not toy apps. Showcase proof of skill.</p>
+          </div>
+          <div class="feature">
+            <span class="tag">Career</span>
+            <h4>Job‑Ready</h4>
+            <p>Interview prep, referrals, and career coaching baked into every track.</p>
+          </div>
+          <div class="feature">
+            <span class="tag">Community</span>
+            <h4>Peer Support</h4>
+            <p>Study circles, code reviews, and events that keep learning social.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructors -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Meet the Mentors</h2>
+          <p>Practitioners from top teams who’ve built products used by millions.</p>
+        </div>
+        <div class="instructors">
+          <div class="teacher">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <strong>Aria Patel</strong><br/>
+              <small>Senior Frontend • ex-ShopTech</small>
+            </div>
+          </div>
+          <div class="teacher">
+            <div class="avatar"></div>
+            <div>
+              <strong>Rohan Mehta</strong><br/>
+              <small>ML Engineer • CloudAI</small>
+            </div>
+          </div>
+          <div class="teacher">
+            <div class="avatar"></div>
+            <div>
+              <strong>Leah Kim</strong><br/>
+              <small>Design Lead • Metric</small>
+            </div>
+          </div>
+          <div class="teacher">
+            <div class="avatar"></div>
+            <div>
+              <strong>Diego Silva</strong><br/>
+              <small>Backend Architect • ScaleDB</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Success Stories</h2>
+          <p>Real people. Real outcomes. Confidence that compounds over time.</p>
+        </div>
+        <div class="testimonials">
+          <div class="quote">
+            <blockquote>
+              “Sneh helped me go from tutorials to shipping production features. The mentor feedback was gold.”
+            </blockquote>
+            <div class="attribution">— Priya N, Frontend Engineer</div>
+          </div>
+          <div class="quote">
+            <blockquote>
+              “The AI track pushed me to build end‑to‑end. I landed interviews with a portfolio I was proud to show.”
+            </blockquote>
+            <div class="attribution">— Aditya S, ML Engineer</div>
+          </div>
+          <div class="quote">
+            <blockquote>
+              “Clear structure, real projects, and a community that kept me accountable. It just works.”
+            </blockquote>
+            <div class="attribution">— Eva R, Product Designer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple, transparent pricing</h2>
+          <p>Start learning today. Pause or switch tracks anytime.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="plan">
+            <span class="tag">Starter</span>
+            <div class="price">₹0</div>
+            <p class="mini">Foundations, community access.</p>
+            <ul>
+              <li>Intro curriculum</li>
+              <li>Community & events</li>
+              <li>Weekly challenges</li>
+            </ul>
+            <button class="cta">Get Started</button>
+          </div>
+
+          <div class="plan popular">
+            <span class="tag">Pro</span>
+            <div class="price">₹2,999/mo</div>
+            <p class="mini">Mentorship + projects.</p>
+            <ul>
+              <li>Full curriculum</li>
+              <li>1:1 mentor sessions</li>
+              <li>Portfolio reviews</li>
+              <li>Career support</li>
+            </ul>
+            <button class="cta">Go Pro</button>
+          </div>
+
+          <div class="plan">
+            <span class="tag">Cohort</span>
+            <div class="price">₹19,999</div>
+            <p class="mini">Intensive cohort program.</p>
+            <ul>
+              <li>Fixed schedule</li>
+              <li>Capstone project</li>
+              <li>Hiring partner demo</li>
+            </ul>
+            <button class="cta">Join Cohort</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h3>Ready to learn boldly?</h3>
+            <p class="mini">Take the first step. No credit card required.</p>
+          </div>
+          <div class="hero-cta" style="margin:0">
+            <button class="cta">Create your account</button>
+            <button class="ghost">Talk to admissions</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footgrid">
+        <div class="foot">
+          <div class="brand" style="margin-bottom:8px">
+            <div class="logo"></div><span>Sneh</span>
+          </div>
+          <p>Learn boldly with Sneh — programs designed for real‑world impact.</p>
+          <p class="copy">© <span id="y"></span> sneh.website • All rights reserved</p>
+        </div>
+        <div class="foot">
+          <h5>Programs</h5>
+          <a>Web Development</a>
+          <a>AI & ML</a>
+          <a>Product Design</a>
+          <a>Data Engineering</a>
+        </div>
+        <div class="foot">
+          <h5>Company</h5>
+          <a>About</a>
+          <a>Careers</a>
+          <a>Press</a>
+          <a>Contact</a>
+        </div>
+        <div class="foot">
+          <h5>Resources</h5>
+          <a>Blog</a>
+          <a>Guides</a>
+          <a>Events</a>
+          <a>Community</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Only to set dynamic year text; can be removed if strictly no JS is desired.
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
